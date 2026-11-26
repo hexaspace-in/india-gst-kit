@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "GSTIN validation, CGST/SGST/IGST split, GSTR-1 style sales register and a CA-ready Excel workbook, from plain Python data."
 readme = "README.md"
 license = "MIT"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Hexaspace" }]
 keywords = ["gst", "gstin", "india", "gstr-1", "invoice", "tax", "hsn", "tally", "accounting"]
 classifiers = [
