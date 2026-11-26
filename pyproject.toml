@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "india-gst-kit"
+version = "0.1.0"
+description = "GSTIN validation, CGST/SGST/IGST split, GSTR-1 style sales register and a CA-ready Excel workbook, from plain Python data."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [{ name = "Hexaspace" }]
+keywords = ["gst", "gstin", "india", "gstr-1", "invoice", "tax", "hsn", "tally", "accounting"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Intended Audience :: Developers",
+  "Topic :: Office/Business :: Financial :: Accounting",
+  "Operating System :: OS Independent",
+]
+dependencies = []
+
+[project.optional-dependencies]
+excel = ["openpyxl>=3.1"]
+test = ["pytest>=7", "openpyxl>=3.1"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/india_gst"]
