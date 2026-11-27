@@ -7,7 +7,7 @@ GOOD = "27AAAAA0000A1Z2"  # made-up sample GSTIN (Maharashtra); not a real busin
 
 def test_valid_gstin():
     assert is_valid(GOOD)
-    assert validate(" 27aapfu0939f1zv ") == GOOD
+    assert validate(" 27aaaaa0000a1z2 ") == GOOD
     assert state_of(GOOD) == "Maharashtra"
     assert pan_of(GOOD) == "AAAAA0000A"
 
