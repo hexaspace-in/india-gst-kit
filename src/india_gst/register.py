@@ -6,7 +6,7 @@ Invoice dict::
 
     {
       "invoice_no": "INV-001", "invoice_date": "2026-11-02",
-      "customer": "Asha Traders", "gstin": "27AAPFU0939F1ZV",   # gstin optional (B2C if empty)
+      "customer": "Asha Traders", "gstin": "27AAAAA0000A1Z2",   # gstin optional (B2C if empty)
       "place_of_supply": "Maharashtra",                        # state name; defaults to seller state
       "amount_paid": 1180.0, "status": "paid",                 # optional
       "lines": [{"name": "Wardrobe", "hsn": "9403", "qty": 1, "gst_pct": 18, "amount": 1180.0}],

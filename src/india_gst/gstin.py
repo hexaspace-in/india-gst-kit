@@ -43,7 +43,7 @@ def validate(gstin: str, state: Optional[str] = None) -> str:
     """
     g = clean(gstin)
     if not GSTIN_RE.match(g) or g[:2] not in STATE_CODES:
-        raise GSTINError("Not a valid GSTIN (15 characters, e.g. 27AAPFU0939F1ZV)")
+        raise GSTINError("Not a valid GSTIN (15 characters, e.g. 27AAAAA0000A1Z2)")
     if check_digit(g) != g[14]:
         raise GSTINError("GSTIN fails the check digit; please re-check it")
     if state is not None:

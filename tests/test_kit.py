@@ -2,14 +2,14 @@ import pytest
 
 from india_gst import GSTINError, build_register, check_digit, is_valid, pan_of, split, state_code, state_of, validate
 
-GOOD = "27AAPFU0939F1ZV"  # widely published sample GSTIN (Maharashtra)
+GOOD = "27AAAAA0000A1Z2"  # made-up sample GSTIN (Maharashtra); not a real business
 
 
 def test_valid_gstin():
     assert is_valid(GOOD)
     assert validate(" 27aapfu0939f1zv ") == GOOD
     assert state_of(GOOD) == "Maharashtra"
-    assert pan_of(GOOD) == "AAPFU0939F"
+    assert pan_of(GOOD) == "AAAAA0000A"
 
 
 def test_bad_check_digit():
