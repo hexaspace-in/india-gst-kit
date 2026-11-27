@@ -74,6 +74,6 @@ def test_excel():
 def test_pan_rules_match_python_stdnum():
     from india_gst import holder_type
     assert holder_type(GOOD) == "Firm / LLP"
-    for bad_pan in ("27AAXFU0939F1Z", "27AAPFU0000F1Z"):      # unknown holder type; serial 0000
+    for bad_pan in ("27AAPXU0939F1Z", "27AAPFU0000F1Z"):      # unknown holder type; serial 0000
         g = bad_pan + check_digit(bad_pan)
         assert not is_valid(g)
