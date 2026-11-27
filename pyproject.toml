@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "india-gst-kit"
-version = "0.1.0"
+version = "0.1.1"
 description = "GSTIN validation, CGST/SGST/IGST split, GSTR-1 style sales register and a CA-ready Excel workbook, from plain Python data."
 readme = "README.md"
 license = "MIT"

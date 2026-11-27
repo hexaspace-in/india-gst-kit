@@ -6,6 +6,10 @@ from .states import STATE_CODES
 
 GSTIN_RE = re.compile(r"^\d{2}[A-Z]{5}\d{4}[A-Z][1-9A-Z]Z[0-9A-Z]$")
 _CHARS = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+# 4th character of a PAN: the type of holder
+PAN_HOLDER_TYPES = {"A": "Association of Persons", "B": "Body of Individuals", "C": "Company",
+                    "F": "Firm / LLP", "G": "Government agency", "H": "Hindu Undivided Family", "L": "Local authority",
+                    "J": "Artificial juridical person", "P": "Individual", "T": "Trust", "K": "Krish (trust)"}
 
 
 class GSTINError(ValueError):
@@ -43,7 +47,9 @@ def validate(gstin: str, state: Optional[str] = None) -> str:
     """
     g = clean(gstin)
     if not GSTIN_RE.match(g) or g[:2] not in STATE_CODES:
-        raise GSTINError("Not a valid GSTIN (15 characters, e.g. 27AAAAA0000A1Z2)")
+        raise GSTINError("Not a valid GSTIN (15 characters, e.g. 27AAPFU0939F1ZV)")
+    if g[5] not in PAN_HOLDER_TYPES or g[7:11] == "0000":
+        raise GSTINError("Not a valid GSTIN: the PAN inside it is not valid")
     if check_digit(g) != g[14]:
         raise GSTINError("GSTIN fails the check digit; please re-check it")
     if state is not None:
@@ -56,6 +62,11 @@ def validate(gstin: str, state: Optional[str] = None) -> str:
 def state_of(gstin: str) -> str:
     """Return the state name a valid GSTIN is registered in."""
     return STATE_CODES[validate(gstin)[:2]]
+
+
+def holder_type(gstin: str) -> str:
+    """What kind of taxpayer holds the GSTIN, from the PAN inside it, e.g. "Company" or "Individual"."""
+    return PAN_HOLDER_TYPES[validate(gstin)[5]]
 
 
 def pan_of(gstin: str) -> str:

@@ -23,13 +23,13 @@ pip install "india-gst-kit[excel]"   # + Excel export
 from india_gst import validate, split, build_register
 from india_gst.excel import to_xlsx
 
-validate("27AAAAA0000A1Z2", state="Maharashtra")   # -> "27AAAAA0000A1Z2"
+validate("27AAPFU0939F1ZV", state="Maharashtra")   # -> "27AAPFU0939F1ZV"
 split(1180, 18, seller_state="Gujarat", place_of_supply="Gujarat")
 # TaxSplit(taxable=1000.0, cgst=90.0, sgst=90.0, igst=0.0, total=1180.0)
 
 invoices = [{
     "invoice_no": "INV-1", "invoice_date": "2026-11-02",
-    "customer": "Sample Buyer LLP", "gstin": "27AAAAA0000A1Z2", "place_of_supply": "Maharashtra",
+    "customer": "Sample Buyer LLP", "gstin": "27AAPFU0939F1ZV", "place_of_supply": "Maharashtra",
     "lines": [{"name": "Wardrobe", "hsn": "9403", "qty": 1, "gst_pct": 18, "amount": 1180}],
 }]
 reg = build_register(invoices, seller_state="Gujarat", period=("2026-11-01", "2026-11-30"))

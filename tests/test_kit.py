@@ -2,14 +2,14 @@ import pytest
 
 from india_gst import GSTINError, build_register, check_digit, is_valid, pan_of, split, state_code, state_of, validate
 
-GOOD = "27AAAAA0000A1Z2"  # made-up sample GSTIN (Maharashtra); not a real business
+GOOD = "27AAPFU0939F1ZV"  # sample GSTIN from the public GST documentation (Maharashtra)
 
 
 def test_valid_gstin():
     assert is_valid(GOOD)
-    assert validate(" 27aaaaa0000a1z2 ") == GOOD
+    assert validate(" 27aapfu0939f1zv ") == GOOD
     assert state_of(GOOD) == "Maharashtra"
-    assert pan_of(GOOD) == "AAAAA0000A"
+    assert pan_of(GOOD) == "AAPFU0939F"
 
 
 def test_bad_check_digit():
@@ -69,3 +69,11 @@ def test_excel():
     reg = build_register([{"invoice_no": "A", "lines": [{"name": "x", "hsn": "1", "gst_pct": 5, "amount": 105}]}], "Gujarat")
     data = to_xlsx(reg, seller_name="Example Co")
     assert data[:2] == b"PK"
+
+
+def test_pan_rules_match_python_stdnum():
+    from india_gst import holder_type
+    assert holder_type(GOOD) == "Firm / LLP"
+    for bad_pan in ("27AAXFU0939F1Z", "27AAPFU0000F1Z"):      # unknown holder type; serial 0000
+        g = bad_pan + check_digit(bad_pan)
+        assert not is_valid(g)
